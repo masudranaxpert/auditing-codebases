@@ -13,9 +13,9 @@ import shutil
 import sys
 from pathlib import Path
 
-RESOURCES_DIR = Path(__file__).resolve().parent.parent / "resources"
+ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
 
-# Maps template path relative to resources/ -> destination path relative to target root.
+# Maps template path relative to assets/ -> destination path relative to target root.
 TEMPLATE_MAP: tuple[tuple[str, str], ...] = (
     ("AGENTS.md.tpl", "AGENTS.md"),
     ("CLAUDE.md.tpl", "CLAUDE.md"),
@@ -31,14 +31,14 @@ TEMPLATE_MAP: tuple[tuple[str, str], ...] = (
 
 def scaffold_workspace(target_root: Path, dry_run: bool = False) -> tuple[list[str], list[str]]:
     """Copy missing template files into target_root; return (created, skipped) relative paths."""
-    if not RESOURCES_DIR.is_dir():
-        raise FileNotFoundError(f"Resources directory not found: {RESOURCES_DIR}")
+    if not ASSETS_DIR.is_dir():
+        raise FileNotFoundError(f"Assets directory not found: {ASSETS_DIR}")
 
     created: list[str] = []
     skipped: list[str] = []
 
     for src_rel, dst_rel in TEMPLATE_MAP:
-        src = RESOURCES_DIR / src_rel
+        src = ASSETS_DIR / src_rel
         dst = target_root / dst_rel
         if not src.is_file():
             raise FileNotFoundError(f"Missing template file: {src}")

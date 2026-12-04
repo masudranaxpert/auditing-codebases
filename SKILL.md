@@ -8,6 +8,8 @@ description: >-
   check, god-file/naming cleanup, updating PRD/ADR/TASKS after changes,
   scaffolding AGENTS.md/docs/, or researching unfamiliar external APIs. Prefer
   narrow diff-only reviewers for tiny formatting or single-file checks.
+license: MIT
+compatibility: Requires git and Python 3.10+ for bundled scripts
 ---
 
 # Auditing Codebases, Structure & Technical Spikes

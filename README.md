@@ -12,10 +12,16 @@ npx skills add masudranaxpert/auditing-codebases
 <summary>Manual install</summary>
 
 ```bash
-# Antigravity / shared ~/.agents
+# Project-level (Antigravity, Cursor, Codex)
+git clone https://github.com/masudranaxpert/auditing-codebases.git .agents/skills/auditing-codebases
+
+# Global: Google Antigravity
+git clone https://github.com/masudranaxpert/auditing-codebases.git ~/.gemini/config/skills/auditing-codebases
+
+# Global: Cursor / Codex
 git clone https://github.com/masudranaxpert/auditing-codebases.git ~/.agents/skills/auditing-codebases
 
-# Claude Code
+# Global: Claude Code
 git clone https://github.com/masudranaxpert/auditing-codebases.git ~/.claude/skills/auditing-codebases
 ```
 
@@ -23,7 +29,7 @@ git clone https://github.com/masudranaxpert/auditing-codebases.git ~/.claude/ski
 
 ## Usage
 
-Just run `/auditing-codebases` with no arguments: it inspects your repo first, then guides you interactively one question at a time with the best `(Recommended)` option pre-selected.
+Just run `/auditing-codebases` (or `$auditing-codebases` in Codex) with no arguments: it inspects your repo first, then guides you interactively one question at a time with the best `(Recommended)` option pre-selected.
 
 Or jump directly into a mode:
 
