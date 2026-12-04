@@ -1,64 +1,67 @@
 # auditing-codebases
 
-An AI coding agent skill for **Google Antigravity**, **Claude Code**, **Codex**, and **Cursor** that enforces spec-driven guardrails, senior code reviews, pre-ship checks, and live API research spikes. Includes two zero-dependency Python scripts for deterministic scanning and idempotent project scaffolding.
+An agent skill for **Antigravity**, **Claude Code**, **Codex**, and **Cursor** covering codebase audits, pre-ship scanning, spec scaffolding, and API research spikes.
 
 ## Install
-
-Using the skills CLI:
 
 ```bash
 npx skills add masudranaxpert/auditing-codebases
 ```
 
-Or clone directly into your skills folder:
+<details>
+<summary>Manual install</summary>
 
 ```bash
-# Google Antigravity / shared ~/.agents
+# Antigravity / shared ~/.agents
 git clone https://github.com/masudranaxpert/auditing-codebases.git ~/.agents/skills/auditing-codebases
 
 # Claude Code
 git clone https://github.com/masudranaxpert/auditing-codebases.git ~/.claude/skills/auditing-codebases
 ```
 
-## 4 Modes
+</details>
 
-| Mode | When to use | Example prompt |
-| :--- | :--- | :--- |
-| **1. Diff / PR Audit** | After finishing a feature or before merging | `/auditing-codebases audit my diff for bugs, security, and spec drift` |
-| **2. Repo Audit & Ship Gate** | Pre-release check, structural cleanup, docs sync | `/auditing-codebases run a pre-ship audit and sync PRD, ADR, and TASKS` |
-| **3. Bootstrap Guardrails** | Starting a new project or adding rules/specs | `/auditing-codebases scaffold AGENTS.md, CLAUDE.md, PRD, ADR, and TASKS` |
-| **4. Deep Research / Spike** | Before integrating an unfamiliar API or SDK | `/auditing-codebases research the bKash API first, do not write code yet` |
+## Usage
 
-## Bundled Scripts (Python 3 stdlib only)
+Invoke `/auditing-codebases` with a short intent:
 
-### 1. Project Scaffolder (`scripts/init_review_workspace.py`)
-Idempotently scaffolds missing guardrails without overwriting existing files:
-- `AGENTS.md` + `CLAUDE.md` (`@AGENTS.md` single source of truth)
-- `.agents/rules/review-gate.md` & `.agents/rules/structure-and-research.md`
-- `docs/TASKS.md`, `docs/prd/PRD.md`, `docs/specs/TECH_SPEC.md`, `docs/adr/000-template.md`, `docs/spikes/000-template.md`
+```text
+# 1. Start a project (scaffolds AGENTS.md, CLAUDE.md, PRD, ADR, TASKS)
+/auditing-codebases set up project rules, PRD, ADR, and TASKS
+
+# 2. Review changes after finishing a feature
+/auditing-codebases audit my diff for bugs, security issues, and spec drift
+
+# 3. Full pre-ship check + sync docs
+/auditing-codebases run a pre-ship audit and update PRD, ADR, and TASKS
+
+# 4. Research an unfamiliar API before writing code
+/auditing-codebases research the Stripe webhook API first, do not write code yet
+```
+
+## What's Inside
+
+- **Bootstrap Guardrails:** Idempotently generates `AGENTS.md`, `CLAUDE.md`, `.agents/rules/`, and `docs/` templates without overwriting existing files.
+- **Senior Code Review:** Checks spec alignment, modularity, OWASP security, concurrency, and fake AI tests.
+- **Pre-Ship Static Scanner:** Zero-dependency Python check for tracked `.env*` files (including monorepo subfolders), leaked secrets, `localhost` traps, swallowed errors, and oversized files.
+- **Deep Research Mode:** Verifies live official docs, GitHub issues, and community gotchas before any implementation starts.
+
+<details>
+<summary>Run bundled Python scripts directly (stdlib only)</summary>
 
 ```bash
+# Preview or scaffold workspace guardrails
 python scripts/init_review_workspace.py --target /path/to/repo --dry-run
 python scripts/init_review_workspace.py --target /path/to/repo
-```
 
-### 2. Pre-Ship Static Scanner (`scripts/pre_ship_scan.py`)
-Deterministic check for common AI coding traps:
-- Git-tracked `.env*` files across root and monorepo subfolders (ignores `.example`/`.sample`/`.template`)
-- Hardcoded secrets (AWS, GitHub, Stripe, Google/Gemini, Anthropic, OpenAI, private keys, DB URLs with passwords)
-- Hardcoded `localhost`, `127.0.0.1`, and machine paths outside dev configs/tests
-- Swallowed errors (empty JS/TS `catch {}`, Python `except:` / `except Exception:` with `pass` or `...`)
-- Oversized files (`>200` lines `.tsx`/`.jsx`, `>500` lines backend), junk filenames, `TODO`/`FIXME` markers, and root cache clutter
-
-```bash
+# Run deterministic pre-ship static scan
 python scripts/pre_ship_scan.py --target /path/to/repo --strict
-```
 
-## Verify
-
-```bash
+# Run self-checks
 python tests/test_scripts.py
 ```
+
+</details>
 
 ## License
 
