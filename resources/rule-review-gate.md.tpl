@@ -9,5 +9,5 @@ Apply these checks before finishing any feature, refactor, or PR:
    - Race conditions, N+1 queries, and closed resources on error paths
    - Over-engineering (delete pass-through wrappers, dead code, and speculative flags)
 3. **Test Integrity:** Reject tests that mock away the unit under test or only assert happy paths. Include failure/auth/boundary cases.
-4. **Pre-Ship Hygiene & Docs Sync:** Verify `.env.example` reflects any new env vars, migrations are reversible, no `localhost` or debug prints leaked into production paths, and `docs/specs/`, `docs/prd/`, and `docs/adr/` stay synced when behavior or architecture changes.
+4. **Pre-Ship Hygiene & Docs Sync:** Verify `.env.example` reflects any new env vars, migrations are reversible, no `localhost` or debug prints leaked into production paths, and `docs/prd/`, `docs/specs/`, `docs/adr/`, and `docs/TASKS.md` stay synced when behavior or architecture changes.
 5. **Prevent Repeats:** When a subtle bug or missed edge case is caught, add one concise rule here so it never recurs.

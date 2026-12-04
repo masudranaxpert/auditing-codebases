@@ -10,7 +10,7 @@ Load this reference during Step 3 of `auditing-codebases`. Focus on high-impact 
 - If no spec existed, state the inferred behavioral contract and highlight ambiguous edge cases that need owner confirmation.
 
 ## 2. Architecture, Reusability & Ecosystem Best Practices
-- **Reuse Over Reinvention:** Did the author pull/use suitable installed libraries, UI registries (e.g., Base UI, Radix, React Aria, shadcn/Kobra/EvilCharts/AffectUI/Transitions.dev, Hugeicons), or stdlib helpers — instead of hand-coding custom modals, charts, inputs, or animations from scratch?
+- **Reuse Over Reinvention:** Did the author pull/use suitable installed libraries, UI registries (e.g., Base UI, Radix, React Aria, shadcn/Kobra/EvilCharts/AffectUI/Transitions.dev, Hugeicons), or stdlib helpers instead of hand-coding custom modals, charts, inputs, or animations from scratch?
 - **Component & Helper Reuse (DRY):** Flag duplicated styled `<button>`, `<input>`, alert, or table markup across React pages (promote to `components/ui/`), and duplicated domain rules across backend routes.
 - **Ecosystem Idioms:**
   - *React:* Composition over 20-prop monoliths, logic extracted to custom hooks (`use*.ts`), `.tsx` files kept lean (<= ~150–200 lines).

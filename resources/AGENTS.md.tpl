@@ -12,7 +12,7 @@ Keep this file concise and high-signal. Update it whenever commands or architect
 ## 2. Architecture & Boundaries
 - **Entry points:** `<list main app/router entry files>`
 - **Modularity rule:** Organize by business feature/domain (`modules/<domain>/` or `features/<domain>/`); keep routes thin and separate domain logic from HTTP/UI/DB IO.
-- **Specs & Decisions:** Product specs in `docs/prd/`, technical specs in `docs/specs/`, ADRs in `docs/adr/`, task checklist in `docs/TASKS.md`, API/library research spikes in `docs/spikes/`.
+- **Specs & Decisions:** Product scope in `docs/prd/`, technical specs in `docs/specs/`, vertical-slice checklist in `docs/TASKS.md`, research spikes in `docs/spikes/`, and durable tech decisions in numbered `docs/adr/00X-*.md` (mark replaced ADRs `Superseded` instead of deleting them).
 
 ## 3. Non-Negotiable Rules
 0. **Language Preference:** Communicate with the user in `<preferred language, e.g. English / Bengali-Banglish>` by default (keep code, identifiers, commit/PR titles, and technical docs in clean English unless asked otherwise).

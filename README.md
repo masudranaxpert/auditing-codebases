@@ -1,6 +1,6 @@
 # auditing-codebases
 
-An agent skill for **Antigravity**, **Claude Code**, **Codex**, and **Cursor** covering codebase audits, pre-ship scanning, spec scaffolding, and API research spikes.
+An agent skill for **Antigravity**, **Claude Code**, **Codex**, and **Cursor** covering codebase audits, pre-ship scanning, guided spec scaffolding, and API research spikes.
 
 ## Install
 
@@ -23,28 +23,23 @@ git clone https://github.com/masudranaxpert/auditing-codebases.git ~/.claude/ski
 
 ## Usage
 
-Invoke `/auditing-codebases` with a short intent:
+Just run `/auditing-codebases` with no arguments: it inspects your repo first, then guides you interactively one question at a time with the best `(Recommended)` option pre-selected.
 
-```text
-# 1. Start a project (scaffolds AGENTS.md, CLAUDE.md, PRD, ADR, TASKS)
-/auditing-codebases set up project rules, PRD, ADR, and TASKS
+Or jump directly into a mode:
 
-# 2. Review changes after finishing a feature
-/auditing-codebases audit my diff for bugs, security issues, and spec drift
-
-# 3. Full pre-ship check + sync docs
-/auditing-codebases run a pre-ship audit and update PRD, ADR, and TASKS
-
-# 4. Research an unfamiliar API before writing code
-/auditing-codebases research the Stripe webhook API first, do not write code yet
-```
+| Mode | When to use | Example prompt |
+| :--- | :--- | :--- |
+| **1. Diff / PR Audit** | After a feature or before merge | `/auditing-codebases audit my diff for bugs and spec drift` |
+| **2. Repo Audit & Ship Gate** | Pre-release check or docs sync | `/auditing-codebases run pre-ship audit and sync docs` |
+| **3. Bootstrap Guardrails** | New or undocumented repo | `/auditing-codebases set up AGENTS.md, PRD, ADR, TASKS` |
+| **4. Deep Research / Spike** | Before an unfamiliar API or SDK | `/auditing-codebases research Stripe webhooks, no code yet` |
 
 ## What's Inside
 
-- **Bootstrap Guardrails:** Idempotently generates `AGENTS.md`, `CLAUDE.md`, `.agents/rules/`, and `docs/` templates without overwriting existing files.
-- **Senior Code Review:** Checks spec alignment, modularity, OWASP security, concurrency, and fake AI tests.
-- **Pre-Ship Static Scanner:** Zero-dependency Python check for tracked `.env*` files (including monorepo subfolders), leaked secrets, `localhost` traps, swallowed errors, and oversized files.
-- **Deep Research Mode:** Verifies live official docs, GitHub issues, and community gotchas before any implementation starts.
+- **Interactive Routing & Spec Interview:** Auto-detects repo state on bare `/auditing-codebases`, interviews you 1 question at a time (4 to 6 questions) to fill `PRD`, `ADR`, and `TASKS`, and offers 1-click next steps after audits or spikes.
+- **Bootstrap Guardrails:** Idempotently generates `AGENTS.md`, `CLAUDE.md` (`@AGENTS.md`), `.agents/rules/`, and `docs/` templates without overwriting existing files.
+- **Senior Code Review & Pre-Ship Scan:** Checks spec alignment, OWASP security, concurrency, fake AI tests, tracked `.env*` files across monorepo subfolders, leaked secrets, swallowed errors, and oversized files.
+- **Deep Research Mode:** Verifies live official docs, GitHub issues, and community gotchas before writing any code.
 
 <details>
 <summary>Run bundled Python scripts directly (stdlib only)</summary>
