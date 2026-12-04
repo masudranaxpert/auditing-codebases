@@ -1,33 +1,34 @@
 ---
 name: auditing-codebases
 description: >-
-  Audits codebases, pull requests, architecture, reusability, naming, living
-  docs/ADRs, and pre-ship readiness; bootstraps workspace guardrails via guided
-  interview; or runs deep external API spikes. Use when invoked bare
-  (/auditing-codebases) or asked for a codebase audit, PR review, pre-ship
-  check, god-file/naming cleanup, updating PRD/ADR/TASKS after changes,
-  scaffolding AGENTS.md/docs/, or researching unfamiliar external APIs. Prefer
-  narrow diff-only reviewers for tiny formatting or single-file checks.
+  Audits codebases, PRs, architecture, naming, living docs/ADRs, and pre-ship
+  readiness; bootstraps workspace guardrails via guided interview; runs deep
+  external API spikes; or imports/merges external AI-generated UI (Google AI
+  Studio, v0, Lovable, Stitch) into Next.js/React with DESIGN.md and AGENTS.md
+  sync. Use when invoked bare (/auditing-codebases) or asked for audits,
+  pre-ship checks, scaffolding AGENTS.md/docs/, API spikes, or UI import/merge.
+  Prefer narrow diff-only reviewers for tiny formatting or single-file checks.
 license: MIT
 compatibility: Requires git and Python 3.10+ for bundled scripts
 ---
 
-# Auditing Codebases, Structure & Technical Spikes
+# Auditing Codebases, Structure, UI Import & Technical Spikes
 
-Act as a Principal Staff Engineer performing an evidence-backed audit, structural cleanup, guided spec bootstrap, docs/ADR sync, or technical spike. Linters catch formatting; your job is catching **spec drift, god-file bloat, inconsistent naming, stale-API hallucinations, security holes, fake tests, concurrency bugs, and local-only deploy traps**.
+Act as a Principal Staff Engineer performing an evidence-backed audit, structural cleanup, guided spec bootstrap, external UI migration/design-system lock, docs/ADR sync, or technical spike. Linters catch formatting; your job is catching **spec drift, god-file bloat, inconsistent naming, stale-API hallucinations, security holes, fake tests, concurrency bugs, UI drift, and local-only deploy traps**.
 
 ---
 
 ## Interactive Routing (Zero-Prompt Entry)
 
 When invoked with no explicit instruction (bare `/auditing-codebases`) or ambiguous intent:
-1. **Inspect the repo silently first** (never ask what the repo already tells you): check `git status --short`, current branch vs `main`, and whether `AGENTS.md`, `CLAUDE.md`, `docs/prd/`, `docs/adr/`, or `docs/TASKS.md` exist.
+1. **Inspect the repo silently first** (never ask what the repo already tells you): check `git status --short`, current branch vs `main`, whether `AGENTS.md`, `CLAUDE.md`, `DESIGN.md`, `docs/prd/`, `docs/adr/`, or `docs/TASKS.md` exist, and whether an external UI export/staging folder (e.g., Vite/AI Studio ZIP or prototype folder) is present.
 2. **Recommend the best mode interactively:** Ask ONE question using the host agent's interactive question tool (`ask_question` / `AskUserQuestion`) when available, or numbered options otherwise. Always put the best match first prefixed with `(Recommended)`:
+   - External UI export/staging folder detected or mentioned -> `(Recommended) Mode 5: UI Import & Design Sync (merge/replace UI + lock DESIGN.md & AGENTS.md)`
    - Missing `AGENTS.md` or `docs/` specs -> `(Recommended) Mode 3: Bootstrap Guardrails (AGENTS.md, CLAUDE.md, PRD, ADR, TASKS)`
    - Guardrails exist + uncommitted changes or branch ahead of `main` -> `(Recommended) Mode 1: Diff / PR Audit + Docs Sync`
    - Guardrails exist + clean working tree -> `(Recommended) Mode 2: Full Repo Audit & Pre-Ship Gate`
-   - Always list all 4 modes so the user can choose any workflow in one click.
-3. **Skip the picker** whenever the user's prompt already states a clear intent (e.g., *"audit my diff"*, *"research Stripe webhooks"*, *"bootstrap docs"*).
+   - Always list all 5 modes so the user can choose any workflow in one click.
+3. **Skip the picker** whenever the user's prompt already states a clear intent (e.g., *"audit my diff"*, *"research Stripe webhooks"*, *"bootstrap docs"*, *"import this Google AI Studio UI"*).
 
 ### Guided Question Rules (All Modes)
 - Ask **one question at a time**, never a wall of 10 questions at once.
@@ -42,6 +43,7 @@ When invoked with no explicit instruction (bare `/auditing-codebases`) or ambigu
 | **2. Repo Audit & Ship Gate** | "Audit codebase", "pre-ship check", "clean structure", "update docs" | Whole-repo audit, static scan, security, tests, deploy gate, docs/ADR sync |
 | **3. Bootstrap Guardrails** | New/undocumented repo, or "generate rules/specs" | Scaffold `AGENTS.md`, `CLAUDE.md`, `.agents/rules/`, `docs/` + guided interview to fill PRD, ADR, TASKS |
 | **4. Deep Research / Spike** | "Research", "spike", unfamiliar API/SDK, library pick | Live-verify official docs, GitHub, Reddit, X *before* writing code |
+| **5. UI Import & Design Sync** | Importing/merging UI from Google AI Studio, v0, Lovable, Stitch, or React/Next.js | Convert/merge UI cleanly, split god files, lock `DESIGN.md` + `AGENTS.md`, and verify workable build |
 
 ---
 
@@ -81,6 +83,16 @@ Load [research-spike.md](./references/research-spike.md) and **do not write prod
    - `Implement first vertical slice now`
    - `Research an alternative option`
    - `Keep brief only`
+
+---
+
+## Mode 5: UI Import & Design Sync (Google AI Studio / v0 / Lovable / React -> Repo)
+
+Load [ui-import.md](./references/ui-import.md) and execute sequentially without redesigning the locked visual look:
+1. **Inspect Silently:** Check existing `AGENTS.md`, `DESIGN.md`, `docs/prd/`, `docs/adr/`, target frontend framework & Tailwind version (`v3` vs `v4`), and the source UI export format (Vite SPA, `importmap`/CDN scripts, Next.js, god files).
+2. **Guided Decisions (one question at a time, `(Recommended)` first):** Resolve only what is unclear: Merge vs Replace vs new Monorepo `frontend/`; multi-surface route-group isolation (e.g., storefront vs `/admin`); `DESIGN.md` + `AGENTS.md` lock strategy; Mockup-First (`lib/mock/`) vs wiring existing API.
+3. **Harden & Migrate:** Strip `importmap`/CDN scripts, convert `react-router-dom` & `VITE_*` env vars, apply leaf `'use client'` + SSR hydration guards, harmonize Tailwind v3/v4 `@theme` & `next/font`, and split >200-line god files into modular feature + `components/ui/` primitives.
+4. **Lock Design System & Verify:** Populate `DESIGN.md` from [design-system.md.tpl](./assets/docs/design-system.md.tpl), link it inside `AGENTS.md`, sync `PRD.md`/`TASKS.md`, run build/typecheck + `pre_ship_scan.py` + live clickable browser check, then offer 1-click commit/cleanup.
 
 ---
 

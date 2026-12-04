@@ -12,7 +12,7 @@ Keep this file concise and high-signal. Update it whenever commands or architect
 ## 2. Architecture & Boundaries
 - **Entry points:** `<list main app/router entry files>`
 - **Modularity rule:** Organize by business feature/domain (`modules/<domain>/` or `features/<domain>/`); keep routes thin and separate domain logic from HTTP/UI/DB IO.
-- **Specs & Decisions:** Product scope in `docs/prd/`, technical specs in `docs/specs/`, vertical-slice checklist in `docs/TASKS.md`, research spikes in `docs/spikes/`, and durable tech decisions in numbered `docs/adr/00X-*.md` (mark replaced ADRs `Superseded` instead of deleting them).
+- **Specs & Decisions:** Product scope in `docs/prd/`, technical specs in `docs/specs/`, vertical-slice checklist in `docs/TASKS.md`, research spikes in `docs/spikes/`, UI visual tokens/rules in `DESIGN.md` (when present), and durable tech decisions in numbered `docs/adr/00X-*.md` (mark replaced ADRs `Superseded` instead of deleting them).
 - **Additional Rules:** Follow `.agents/rules/review-gate.md` and `.agents/rules/structure-and-research.md` (auto-loaded in Antigravity; read on demand in Claude Code, Cursor, and Codex).
 
 ## 3. Non-Negotiable Rules

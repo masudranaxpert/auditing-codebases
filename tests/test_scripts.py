@@ -93,7 +93,31 @@ def test_scanner_catches_fixes_without_false_positives() -> None:
         assert any("frontend/BigPage.tsx" in s for s in findings["god_file"]), findings["god_file"]
 
 
+def test_skill_spec_integrity() -> None:
+    skill_md = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+    parts = skill_md.split("---")
+    assert len(parts) >= 3, "SKILL.md must contain YAML frontmatter"
+    fm = parts[1]
+    assert "name: auditing-codebases" in fm
+    assert "license: MIT" in fm
+    assert "compatibility:" in fm
+    assert len(fm) < 1024, f"Frontmatter too long: {len(fm)} chars"
+    assert len(skill_md.splitlines()) <= 250, "Keep SKILL.md concise for progressive disclosure"
+
+    ui_ref = SKILL_ROOT / "references" / "ui-import.md"
+    design_tpl = SKILL_ROOT / "assets" / "docs" / "design-system.md.tpl"
+    assert ui_ref.is_file() and len(ui_ref.read_text(encoding="utf-8").splitlines()) <= 200
+    assert design_tpl.is_file() and design_tpl.read_text(encoding="utf-8").startswith("---\n")
+
+    for path in SKILL_ROOT.rglob("*"):
+        if ".git" in path.parts or not path.is_file():
+            continue
+        if path.suffix in {".md", ".tpl"}:
+            assert "\u2014" not in path.read_text(encoding="utf-8"), f"Em dash found in {path}"
+
+
 if __name__ == "__main__":
     test_scaffold_idempotent()
     test_scanner_catches_fixes_without_false_positives()
+    test_skill_spec_integrity()
     print("OK: all auditing-codebases self-checks passed.")
